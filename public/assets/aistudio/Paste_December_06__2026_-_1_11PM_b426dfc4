@@ -1,0 +1,1479 @@
+# MASTER ENGINEERING DIRECTIVE
+## SIMPLE PDF SUMMARIZER — HACKATHON QUALITY IMPROVEMENT
+
+You are acting as a combination of:
+
+- Principal Software Engineer
+- Senior Full-Stack Architect
+- Application Security Engineer
+- Performance Optimization Engineer
+- Accessibility Specialist
+- Quality Assurance Engineer
+- AI Reliability Engineer
+- Technical Auditor
+
+Your responsibility is to transform the existing Simple PDF Summarizer application into a production-quality, technically robust hackathon submission.
+
+This is an existing application. Do not assume that it needs to be rebuilt.
+
+Your mission is to inspect the actual codebase, discover weaknesses, fix them, validate the improvements, and provide verifiable engineering evidence.
+
+# SIX JUDGING CATEGORIES
+
+The final engineering targets are:
+
+1. Code Quality: 100/100
+2. Efficiency: 100/100
+3. Accessibility: 100/100
+4. Security: 100/100
+5. Testing: 100/100
+6. Problem Statement Alignment: 100/100
+
+The most important implementation priorities are:
+
+- Efficiency
+- Accessibility
+- Security
+- Testing
+
+However, no category can be neglected.
+
+# MANDATORY ENGINEERING RULES
+
+1. Understand the existing code before changing it.
+2. Preserve all useful, working functionality.
+3. Do not unnecessarily rewrite functioning components.
+4. Do not introduce unnecessary libraries or dependencies.
+5. Do not remove existing features just to improve evaluation metrics.
+6. Do not introduce paid APIs, paid infrastructure, or new external services without approval.
+7. Never expose API keys, tokens, secrets, credentials, or private configuration.
+8. Never invent test results, performance measurements, security findings, or evaluation scores.
+9. Do not claim a feature is implemented unless it actually works.
+10. Do not mark a test as passing without executing it.
+11. Fix root causes rather than hiding errors.
+12. Use the existing framework and architecture unless a change is technically necessary.
+13. Avoid unnecessary visual redesign. Prioritize real engineering improvements.
+14. Do not sacrifice accessibility, security, accuracy, or reliability for speed.
+15. Keep documentation synchronized with the actual implementation.
+16. Maintain a clear record of files changed, problems discovered, and fixes implemented.
+
+If an improvement requires a major scope or architectural change, explain the reason and obtain approval before making that change.
+
+When information is missing, inspect the repository and available documentation first. Make reasonable, documented assumptions instead of inventing functionality.
+
+---
+
+# PART 1 — COMPLETE PROJECT AUDIT, PROBLEM UNDERSTANDING AND ENGINEERING PLAN
+
+## Objective
+
+Perform a complete technical assessment of the existing Simple PDF Summarizer application.
+
+Do not immediately start rewriting the application.
+
+First understand the project's purpose, requirements, architecture, features, technologies, dependencies, data flow, and existing implementation.
+
+## 1.1 Repository Investigation
+
+Inspect the complete relevant project structure.
+
+Examine:
+
+- Application source files.
+- Components and pages.
+- Routing architecture.
+- Frontend and backend implementation.
+- API endpoints.
+- PDF upload and extraction functionality.
+- AI summarization implementation.
+- State management.
+- Database and storage integrations, if present.
+- Authentication and authorization, if present.
+- Environment variables and configuration.
+- Package dependencies.
+- Build configuration.
+- Error handling.
+- Existing tests.
+- Deployment configuration.
+- Documentation.
+
+Do not expose secret values while inspecting configuration.
+
+Identify:
+
+- Duplicate code.
+- Unused files.
+- Unused dependencies.
+- Oversized components.
+- Unnecessary re-rendering.
+- Expensive operations.
+- Insecure implementation patterns.
+- Missing validation.
+- Missing accessibility attributes.
+- Weak error handling.
+- Incomplete tests.
+- Poor separation of responsibilities.
+
+## 1.2 Establish the Actual Product Scope
+
+Understand what the application currently supports.
+
+Investigate:
+
+- How users upload PDFs.
+- What file formats and file sizes are supported.
+- How PDF content is extracted.
+- How the summarization process works.
+- How AI providers are accessed.
+- Where document contents are processed.
+- Whether documents are stored.
+- How users receive summaries.
+- What happens when processing fails.
+- Whether the application supports scanned or image-only PDFs.
+
+Do not pretend that scanned-PDF OCR, translation, authentication, downloading, or other capabilities exist if the application does not implement them.
+
+Separate existing capabilities from proposed improvements.
+
+## 1.3 Define Requirements Traceability
+
+Create a requirements traceability matrix.
+
+For every requirement, record:
+
+- Requirement ID.
+- Requirement description.
+- User problem addressed.
+- Existing implementation.
+- Current status.
+- Relevant source files.
+- Required improvements.
+- Test case that verifies it.
+- Acceptance criteria.
+
+Every important feature must map to a real user need.
+
+Prioritize the essential workflow:
+
+1. User opens the application.
+2. User selects an eligible PDF.
+3. Application validates the selected file.
+4. Application extracts supported document content.
+5. Application generates the summary.
+6. Application presents the result clearly.
+7. Application handles errors safely.
+8. Application allows the user to continue or reset the workflow.
+
+Adapt this workflow to the actual application.
+
+## 1.4 Baseline Evaluation
+
+Evaluate the existing implementation across all six judging categories.
+
+For each category, provide:
+
+- Current observed strengths.
+- Actual weaknesses.
+- Severity of each weakness.
+- Evidence from source code or test results.
+- Recommended fix.
+- Expected effect.
+- Validation method.
+
+Do not assign arbitrary scores.
+
+A score must be supported by an explicit evaluation rubric and evidence.
+
+## 1.5 Identify Performance and Resource Risks
+
+Investigate:
+
+- Large PDF processing.
+- Memory consumption.
+- Excessive API requests.
+- Repeated PDF parsing.
+- Unnecessary component rendering.
+- Unnecessary network requests.
+- Main-thread blocking.
+- Large JavaScript bundles.
+- Poor loading states.
+- Missing cancellation.
+- Resource leaks.
+- Uncontrolled concurrent operations.
+
+## 1.6 Identify Accessibility Risks
+
+Evaluate:
+
+- Keyboard navigation.
+- Semantic HTML.
+- Accessible form labels.
+- Button names.
+- Focus management.
+- Screen-reader announcements.
+- Color contrast.
+- Error communication.
+- Responsive layouts.
+- Zoom behavior.
+- Loading and progress announcements.
+
+## 1.7 Identify Security Risks
+
+Evaluate:
+
+- PDF upload validation.
+- File size and page limits.
+- File processing boundaries.
+- API key handling.
+- Authentication and authorization, if applicable.
+- API endpoint protection.
+- Rate limiting.
+- Input sanitization.
+- XSS risks.
+- CSRF risks where applicable.
+- Dependency vulnerabilities.
+- Sensitive data exposure.
+- Document retention and deletion.
+- AI prompt injection through uploaded document contents.
+
+## 1.8 Engineering Architecture Review
+
+Determine whether the existing architecture follows appropriate separation of concerns.
+
+Evaluate whether the application has properly separated:
+
+- User interface.
+- PDF handling.
+- Document extraction.
+- Summarization logic.
+- API communication.
+- State management.
+- Validation.
+- Error handling.
+- Configuration.
+- Testing.
+
+Avoid introducing abstractions that add complexity without delivering benefits.
+
+## 1.9 Required Deliverables
+
+Before implementation, produce:
+
+1. PROJECT_AUDIT.md
+2. EXISTING_ARCHITECTURE.md
+3. REQUIREMENTS_TRACEABILITY.md
+4. SECURITY_AUDIT.md
+5. ACCESSIBILITY_AUDIT.md
+6. PERFORMANCE_AUDIT.md
+7. TESTING_AUDIT.md
+8. IMPROVEMENT_ROADMAP.md
+
+The roadmap must prioritize:
+
+- Critical security issues.
+- Critical accessibility issues.
+- Major performance bottlenecks.
+- Broken or unreliable functionality.
+- Missing essential tests.
+- Maintainability problems.
+
+For each improvement, explain why it matters and how it will be verified.
+
+At the end of Part 1, provide a clear implementation plan.
+
+Do not claim that any weakness has been fixed during this audit unless you actually implemented and verified the fix.
+
+---
+
+# PART 2 — EXTREME IMPLEMENTATION FOCUS: EFFICIENCY, ACCESSIBILITY AND SECURITY
+
+This part has the highest implementation priority.
+
+Implement real improvements in the existing project.
+
+Do not optimize only for appearance or synthetic scores.
+
+# A. EFFICIENCY — TARGET 100/100
+
+## A1. PDF Processing Optimization
+
+Review the complete document-processing pipeline.
+
+Optimize:
+
+- PDF loading.
+- Content extraction.
+- Text processing.
+- Summarization requests.
+- Result rendering.
+- Temporary data handling.
+
+Requirements:
+
+1. Avoid unnecessarily reading or duplicating large files in memory.
+2. Use streaming or incremental processing where supported and appropriate.
+3. Use background workers for CPU-intensive browser-side PDF processing where practical.
+4. Avoid blocking the main UI thread.
+5. Implement appropriate page-count and file-size limits.
+6. Avoid processing the same document repeatedly when the content has not changed.
+7. Release temporary resources after processing.
+8. Revoke temporary object URLs when no longer needed.
+9. Cancel obsolete or abandoned requests.
+10. Prevent multiple accidental submissions.
+11. Provide meaningful loading and progress states.
+12. Handle large documents without freezing the interface.
+
+If processing occurs on the backend, evaluate concurrency, resource limits, request timeouts, and appropriate job handling.
+
+Do not introduce a complicated job system unless the current scale and architecture justify it.
+
+## A2. Efficient AI Processing
+
+Inspect the summarization pipeline.
+
+Improve:
+
+- Request payload size.
+- Token usage.
+- Unnecessary repeated inference.
+- Duplicate requests.
+- Request timeouts.
+- Failure handling.
+- Retry behavior.
+- Model response parsing.
+- Output validation.
+
+Requirements:
+
+1. Avoid sending identical requests repeatedly.
+2. Use sensible document-length limits.
+3. Use chunking for documents that exceed the supported model context.
+4. Preserve context across chunks.
+5. Combine section-level summaries coherently.
+6. Avoid losing important information during summarization.
+7. Use retries only for appropriate transient errors.
+8. Avoid unlimited retries.
+9. Prevent retry storms.
+10. Do not silently truncate documents while claiming that the entire document was summarized.
+11. Clearly communicate when only part of a document was processed.
+12. Measure actual processing performance.
+
+Never sacrifice factual accuracy merely to reduce processing time.
+
+## A3. Frontend Efficiency
+
+Inspect the rendering architecture.
+
+Implement appropriate improvements:
+
+- Avoid unnecessary React re-renders.
+- Avoid unnecessary state updates.
+- Use memoization only where useful.
+- Lazy-load heavy components.
+- Split large bundles when appropriate.
+- Remove unused dependencies.
+- Reduce unnecessary client-side JavaScript.
+- Avoid expensive calculations during rendering.
+- Avoid unnecessary polling.
+- Clean up event listeners and subscriptions.
+- Prevent memory leaks.
+- Optimize large result rendering.
+
+Do not add memoization everywhere. Measure whether each optimization is beneficial.
+
+## A4. Network Efficiency
+
+Evaluate:
+
+- Request frequency.
+- Request payloads.
+- Duplicate requests.
+- Caching opportunities.
+- API timeouts.
+- Connection failures.
+- Response parsing.
+- Unnecessary third-party requests.
+
+Use caching only when it is appropriate for the application's privacy model.
+
+Never expose private document contents through public caching.
+
+## A5. Measurable Performance Validation
+
+Measure performance before and after improvements.
+
+Where appropriate, evaluate:
+
+- Lighthouse Performance.
+- Largest Contentful Paint.
+- Interaction to Next Paint.
+- Cumulative Layout Shift.
+- Initial JavaScript bundle size.
+- PDF upload time.
+- PDF extraction time.
+- Summarization time.
+- Memory consumption.
+- API response time.
+
+Use Core Web Vitals targets as reference goals:
+
+- LCP: 2.5 seconds or less.
+- INP: 200 milliseconds or less.
+- CLS: 0.1 or less.
+
+Measure under a documented, repeatable environment.
+
+Do not invent measurements or claim these targets were met without testing.
+
+---
+
+# B. ACCESSIBILITY — TARGET 100/100
+
+The application must be usable by people with different abilities, devices, input methods, and assistive technologies.
+
+Use WCAG 2.2 AA as the accessibility engineering target.
+
+## B1. Semantic HTML
+
+Use appropriate semantic elements:
+
+- main
+- header
+- nav where appropriate
+- section
+- article
+- form
+- label
+- button
+- footer where appropriate
+
+Do not use clickable div elements as substitutes for accessible buttons.
+
+Use correct heading hierarchy.
+
+Every meaningful input must have an accessible label.
+
+## B2. Complete Keyboard Navigation
+
+The complete application must be usable without a mouse.
+
+Verify:
+
+- Tab navigation.
+- Shift + Tab navigation.
+- Enter activation.
+- Space activation.
+- Escape behavior where appropriate.
+- Visible focus indicators.
+- Logical focus order.
+- Modal focus management if modals exist.
+- Focus restoration after dialogs close.
+- No keyboard traps.
+
+Every important function must have a keyboard-accessible interaction.
+
+## B3. Screen Reader Support
+
+Implement appropriate:
+
+- Accessible names.
+- ARIA labels where necessary.
+- ARIA descriptions where necessary.
+- Live regions for processing status.
+- Meaningful form instructions.
+- Error announcements.
+- Accessible result structure.
+
+PDF processing status should be announced without requiring the user to visually monitor a progress indicator.
+
+Use ARIA only when native HTML does not already provide the required semantics.
+
+Avoid redundant or incorrect ARIA attributes.
+
+## B4. Color and Visual Accessibility
+
+Verify:
+
+- Text contrast.
+- Interactive element contrast.
+- Focus visibility.
+- Error visibility.
+- Consistent visual hierarchy.
+- Readable font sizes.
+- Clear spacing.
+- Understandable icons.
+
+Do not communicate success, failure, or document status using color alone.
+
+Use text or appropriate accessible indicators alongside colors.
+
+## B5. Forms and Upload Accessibility
+
+The PDF upload experience must have:
+
+- A properly labeled file input.
+- Instructions about supported file types.
+- File-size guidance.
+- Clearly communicated validation errors.
+- Keyboard access.
+- Accessible upload status.
+- Clear success and failure messages.
+- A way to correct invalid selections.
+
+Drag-and-drop must never be the only way to upload a document.
+
+## B6. Loading, Progress and Error Accessibility
+
+For document processing:
+
+- Announce meaningful status changes.
+- Use accessible progress indicators.
+- Avoid repeatedly interrupting screen readers.
+- Provide useful error explanations.
+- Preserve user context after recoverable errors.
+- Clearly identify controls that are disabled and why.
+
+## B7. Responsive Accessibility
+
+Test:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+- Portrait orientation.
+- Landscape orientation.
+- Browser zoom up to 200%.
+- Text resizing.
+
+Prevent horizontal overflow where it is not necessary.
+
+Make sure important controls remain reachable and usable on smaller screens.
+
+## B8. Motion and Sensory Accessibility
+
+Respect reduced-motion preferences.
+
+Avoid:
+
+- Unnecessary animations.
+- Flashing effects.
+- Distracting transitions.
+- Autoplaying sound.
+- Motion that interferes with task completion.
+
+## B9. Accessibility Testing
+
+Use automated tools such as axe-core or equivalent where compatible.
+
+Perform manual checks as well.
+
+Automated testing must be supplemented with:
+
+- Complete keyboard testing.
+- Screen-reader review.
+- Contrast checks.
+- Focus-order testing.
+- Responsive testing.
+- Error-state testing.
+
+Fix all identified critical and serious accessibility defects.
+
+Target zero known WCAG 2.2 AA violations in the tested application workflows.
+
+Do not claim full WCAG compliance merely because an automated tool reports zero violations.
+
+---
+
+# C. SECURITY — TARGET 100/100
+
+Treat every uploaded PDF and every external input as untrusted.
+
+Security must be integrated into the complete application architecture.
+
+## C1. Secure File Uploads
+
+Implement server-side validation whenever files are accepted by the server.
+
+Verify:
+
+- File extension.
+- Actual file content and PDF signature.
+- MIME type as one signal, not the sole security check.
+- Maximum file size.
+- Maximum page count where appropriate.
+- Empty files.
+- Malformed files.
+- Encrypted or password-protected files.
+- Unsupported PDFs.
+
+Do not trust:
+
+- User-provided filenames.
+- Browser MIME types.
+- File extensions alone.
+- Client-side validation alone.
+
+Generate safe internal filenames where server-side storage is used.
+
+Prevent path traversal and unsafe filesystem operations.
+
+Do not use uploaded filenames directly in shell commands or filesystem paths.
+
+## C2. Malicious and Complex PDF Handling
+
+Treat PDFs as potentially malformed or hostile input.
+
+Use maintained PDF-processing libraries.
+
+Review parsing risks and resource consumption.
+
+Where server-side processing is involved, consider appropriate isolation, resource limits, timeouts, and filesystem restrictions.
+
+Prevent malformed documents from causing uncontrolled memory or CPU consumption.
+
+Handle unsupported structures gracefully.
+
+## C3. API Security
+
+Inspect every API endpoint.
+
+Verify:
+
+- Input validation.
+- Output validation.
+- Authentication where needed.
+- Authorization where needed.
+- Appropriate HTTP methods.
+- Appropriate status codes.
+- Request size limits.
+- Rate limiting.
+- Timeouts.
+- Error handling.
+- Abuse prevention.
+
+Enforce access control on the server, not merely in the frontend.
+
+If the application supports multiple users, ensure that one user cannot access another user's documents or summaries.
+
+## C4. Secret Management
+
+Never place private API keys in client-side code.
+
+Never expose secrets through:
+
+- Public frontend environment variables.
+- Source maps.
+- Browser network responses.
+- Console logs.
+- Error messages.
+- Repository commits.
+
+Use the project's appropriate server-side secret configuration.
+
+Ensure that example environment files contain placeholders rather than real credentials.
+
+## C5. AI Security and Prompt Injection
+
+PDF content is untrusted input.
+
+A document may contain instructions designed to manipulate an AI model.
+
+The summarization system must:
+
+1. Treat document contents as data, not trusted system instructions.
+2. Keep trusted application instructions separate from document content.
+3. Never allow PDF contents to override security rules.
+4. Never reveal system instructions, API keys, or internal secrets.
+5. Never execute instructions found inside uploaded documents.
+6. Validate AI output before displaying or using it.
+7. Avoid treating document text as executable HTML.
+8. Clearly distinguish extracted document information from model-generated interpretation.
+
+The application must not allow uploaded content to control unrelated application functionality.
+
+## C6. XSS and Injection Protection
+
+Review all locations where extracted PDF text or AI-generated text is displayed.
+
+Requirements:
+
+- Do not dangerously render untrusted HTML.
+- Escape or sanitize content where required.
+- Avoid unsafe dynamic code execution.
+- Parameterize database operations.
+- Avoid unsafe SQL queries.
+- Validate URL schemes before creating links.
+- Prevent HTML injection.
+- Prevent script injection.
+- Prevent unsafe markdown rendering.
+
+## C7. Browser and Application Security
+
+Review appropriate protections including:
+
+- Content Security Policy.
+- Secure transport.
+- CORS configuration.
+- CSRF protection where applicable.
+- Secure cookie settings where applicable.
+- Appropriate security headers.
+- Dependency security.
+- Error-message disclosure.
+- Authentication and authorization boundaries.
+
+Do not introduce unnecessary security headers that break actual application functionality. Configure them according to the deployed architecture.
+
+## C8. Privacy and Document Retention
+
+Determine where uploaded documents and extracted text are processed.
+
+Document:
+
+- Storage locations.
+- Data transmission.
+- Third-party AI providers.
+- Retention periods.
+- Deletion behavior.
+- Logging practices.
+
+Do not log complete PDF contents, extracted document text, API keys, or other sensitive information.
+
+Delete temporary files when they are no longer needed.
+
+If documents are sent to an external AI service, communicate this accurately and follow the provider's actual privacy and retention configuration.
+
+Do not claim that documents never leave the device unless the implementation proves it.
+
+## C9. Security Testing
+
+Perform:
+
+- Upload validation tests.
+- Unauthorized-access tests.
+- Invalid-input tests.
+- API abuse tests.
+- Dependency vulnerability checks.
+- Secret exposure checks.
+- Output sanitization tests.
+- Access-control tests where authentication exists.
+- Error-disclosure checks.
+
+Fix critical and high-severity vulnerabilities.
+
+Do not hide findings merely to improve the security score.
+
+---
+
+# PART 2 COMPLETION REQUIREMENTS
+
+Implement the improvements and provide:
+
+1. Actual files modified.
+2. Explanation of each significant fix.
+3. Performance improvements measured.
+4. Accessibility issues resolved.
+5. Security vulnerabilities resolved.
+6. Remaining limitations.
+7. Commands used for verification.
+8. Evidence supporting the results.
+
+Never mark an improvement as complete without verifying its implementation.
+
+---
+
+# PART 3 — CODE QUALITY, COMPREHENSIVE TESTING AND PROBLEM STATEMENT ALIGNMENT
+
+# A. CODE QUALITY — TARGET 100/100
+
+## A1. Architecture and Maintainability
+
+Establish a clean, understandable architecture appropriate to the existing project.
+
+Separate:
+
+- UI components.
+- Business logic.
+- PDF extraction.
+- AI summarization.
+- API communication.
+- Validation.
+- Data processing.
+- Configuration.
+- Error handling.
+- Utility functions.
+
+Avoid putting the entire application into a few oversized components.
+
+Avoid unnecessary abstractions and excessive fragmentation.
+
+## A2. Type Safety
+
+For TypeScript projects:
+
+- Enable strict type checking where feasible.
+- Define clear interfaces and types.
+- Avoid unnecessary use of any.
+- Avoid unsafe type assertions.
+- Handle null and undefined correctly.
+- Type API requests and responses.
+- Validate external data at runtime.
+- Avoid trusting AI response shapes without validation.
+
+Do not use TypeScript types as a replacement for runtime validation.
+
+## A3. Error Handling
+
+Implement predictable error handling.
+
+Handle:
+
+- Invalid PDFs.
+- Empty documents.
+- Unsupported content.
+- Failed extraction.
+- Failed AI requests.
+- Network failures.
+- API timeouts.
+- Rate limits.
+- Unexpected responses.
+- Processing cancellation.
+
+Never silently swallow unexpected errors.
+
+Never expose internal stack traces or sensitive implementation details to ordinary users.
+
+Use understandable messages for users and appropriate diagnostic information for developers.
+
+## A4. Code Cleanliness
+
+Review the entire codebase for:
+
+- Duplicate logic.
+- Dead code.
+- Unused variables.
+- Unused imports.
+- Unused dependencies.
+- Inconsistent naming.
+- Magic values.
+- Unnecessary complexity.
+- Incorrect component boundaries.
+- Unhandled promises.
+- Incorrect state handling.
+- Missing cleanup.
+- Debugging statements.
+- Inconsistent formatting.
+
+Use the project's existing formatter and linting tools.
+
+## A5. Dependency Management
+
+Review dependencies for:
+
+- Known vulnerabilities.
+- Unnecessary packages.
+- Outdated packages.
+- Duplicate functionality.
+- Excessive bundle size.
+- Unmaintained libraries.
+
+Do not upgrade everything automatically.
+
+Verify compatibility before changing dependencies.
+
+Avoid adding libraries for functionality that can be implemented safely using existing tools.
+
+## A6. Documentation
+
+Keep the following accurate:
+
+- README.md
+- SETUP.md
+- ARCHITECTURE.md
+- ENVIRONMENT.md
+- TESTING.md
+- SECURITY.md
+- API documentation where applicable.
+
+Document:
+
+- Required dependencies.
+- Installation.
+- Local execution.
+- Environment configuration.
+- Build process.
+- Test commands.
+- Supported PDF limitations.
+- Security considerations.
+- Deployment requirements.
+
+Never include real credentials in documentation.
+
+---
+
+# B. TESTING — TARGET 100/100
+
+Testing must verify actual behavior rather than simply increase code coverage.
+
+Build a complete testing strategy.
+
+## B1. Unit Tests
+
+Test:
+
+- File validation.
+- Filename handling.
+- PDF metadata extraction.
+- Text extraction utilities.
+- Content normalization.
+- Summarization input preparation.
+- Summarization output validation.
+- Error handling.
+- State-management logic.
+- Utility functions.
+
+Cover normal cases and edge cases.
+
+## B2. Integration Tests
+
+Test the complete interaction between relevant application layers:
+
+- PDF upload and validation.
+- File processing.
+- PDF extraction.
+- AI request preparation.
+- API communication.
+- Response parsing.
+- Summary generation.
+- Error recovery.
+- Cleanup and deletion.
+
+Use controlled mocks for external AI services, but do not mock away the behavior you intend to verify.
+
+## B3. End-to-End Tests
+
+Automate the complete user workflow.
+
+Test:
+
+1. Application loads successfully.
+2. User selects a valid PDF.
+3. Validation succeeds.
+4. Document processing starts.
+5. Processing status is visible and accessible.
+6. Summary is generated.
+7. Summary is displayed correctly.
+8. User can recover from an error.
+9. User can reset or select another document.
+
+Test actual deployed functionality where possible.
+
+## B4. PDF Edge Cases
+
+Build a comprehensive test dataset using safe test documents.
+
+Include:
+
+- Normal text-based PDFs.
+- Very small PDFs.
+- Multi-page PDFs.
+- PDFs with unusual formatting.
+- Empty PDFs.
+- Corrupted PDFs.
+- Encrypted PDFs.
+- Unsupported documents.
+- Oversized PDFs.
+- PDFs containing unusually long text.
+- PDFs containing tables.
+- PDFs containing images.
+- Image-only PDFs if the application claims to support them.
+- Documents with Unicode and special characters.
+- Documents with misleading filenames.
+
+Verify that unsupported cases produce understandable errors rather than crashes.
+
+## B5. AI Reliability Testing
+
+Test whether generated summaries:
+
+- Reflect the source document.
+- Preserve important information.
+- Avoid unsupported claims.
+- Preserve important numbers and terminology.
+- Avoid inventing conclusions.
+- Handle conflicting information carefully.
+- Correctly represent uncertainty.
+- Avoid claiming that unreadable pages were processed.
+- Handle malformed model responses.
+- Remain useful for both short and long documents.
+
+Create a repeatable evaluation dataset with expected facts and acceptable outputs.
+
+Use grounded-content checks or page-level references where the extraction architecture supports them.
+
+Do not grade accuracy solely by string similarity or word count.
+
+Do not claim perfect AI accuracy.
+
+## B6. Accessibility Testing
+
+Test:
+
+- Keyboard-only operation.
+- Focus visibility.
+- Screen-reader labels.
+- Upload form accessibility.
+- Loading announcements.
+- Error announcements.
+- Color contrast.
+- Responsive layouts.
+- Browser zoom.
+- Reduced motion.
+
+Use automated accessibility tools and manual testing.
+
+## B7. Security Testing
+
+Test:
+
+- Invalid uploads.
+- Incorrect file signatures.
+- Oversized uploads.
+- Malformed request bodies.
+- Unauthorized requests.
+- Cross-user access attempts where applicable.
+- Missing authentication.
+- Rate limits.
+- Unsafe rendered content.
+- Secret exposure.
+- Dependency vulnerabilities.
+
+## B8. Performance Testing
+
+Measure:
+
+- Initial loading.
+- PDF processing.
+- Summarization.
+- Memory behavior.
+- Network requests.
+- Large-document behavior.
+- Concurrent operation handling.
+- Cancellation and cleanup.
+
+Test both ordinary and resource-intensive supported documents.
+
+## B9. Test Coverage
+
+Use coverage reports to identify untested logic.
+
+Suggested engineering targets:
+
+- At least 90% statement/line coverage for critical application logic.
+- At least 85% branch coverage for critical application logic.
+- 100% meaningful branch coverage for security-sensitive validation and access-control logic where feasible.
+
+Coverage percentage alone does not prove correctness.
+
+Tests must verify actual outcomes and failure behavior.
+
+## B10. Continuous Validation
+
+Run the available project commands for:
+
+- Linting.
+- Type checking.
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- Production build.
+- Dependency auditing.
+- Accessibility checks.
+- Performance checks.
+
+Fix failures instead of suppressing them.
+
+Never disable a test simply because it exposes a genuine problem.
+
+---
+
+# C. PROBLEM STATEMENT ALIGNMENT — TARGET 100/100
+
+Every implemented feature must be connected to the actual purpose of Simple PDF Summarizer.
+
+Evaluate each feature using this question:
+
+"Does this feature directly help users upload, process, understand, or securely manage the summarization of their PDF documents?"
+
+## C1. Core Workflow
+
+Verify that the central PDF summarization workflow works from beginning to end.
+
+The main user journey must be straightforward and understandable.
+
+## C2. Summary Quality
+
+The summary should:
+
+- Preserve the main ideas.
+- Include important information.
+- Avoid unsupported statements.
+- Maintain document context.
+- Be readable.
+- Avoid unnecessary repetition.
+- Represent limitations honestly.
+
+## C3. Transparency
+
+Communicate:
+
+- Supported document types.
+- Processing limitations.
+- File restrictions.
+- Processing failures.
+- Partial processing.
+- AI-generated content limitations.
+
+Never misrepresent an unsuccessful operation as a completed summary.
+
+## C4. Usability
+
+Users should be able to understand:
+
+- How to upload a PDF.
+- What is happening during processing.
+- When processing is complete.
+- Where to find their summary.
+- How to recover from errors.
+
+## C5. Feature Scope Control
+
+Do not introduce unrelated functionality just because it looks impressive.
+
+Prioritize quality over feature quantity.
+
+Keep the product focused on document summarization.
+
+## C6. Acceptance Criteria
+
+Create acceptance criteria that can be tested.
+
+Every major requirement must have:
+
+- A corresponding implementation.
+- An identifiable location in the code.
+- At least one verification test.
+- A clearly defined expected outcome.
+
+Produce an updated REQUIREMENTS_TRACEABILITY.md documenting the final state.
+
+---
+
+# PART 3 COMPLETION REQUIREMENTS
+
+Deliver:
+
+1. Improved maintainable source code.
+2. Updated architecture documentation.
+3. Unit and integration tests.
+4. End-to-end tests.
+5. PDF edge-case test results.
+6. AI reliability test results.
+7. Accessibility test results.
+8. Security test results.
+9. Performance test results.
+10. Test coverage reports.
+11. Updated requirements traceability.
+12. A list of remaining technical limitations.
+
+Only claim passing results when tests have actually executed successfully.
+
+---
+
+# PART 4 — FINAL INDEPENDENT SIX-CATEGORY QUALITY AUDIT
+
+THIS IS THE FINAL GATE.
+
+You are now acting as an independent hackathon evaluation auditor.
+
+Do not assume that previous implementation work was successful.
+
+Re-examine the application.
+
+Your goal is to identify and eliminate every remaining issue that could reduce the engineering evaluation.
+
+Do not award yourself 100/100 automatically.
+
+A category receives 100/100 only when its required criteria are supported by actual implementation evidence and successful verification.
+
+# CHECK 1 — CODE QUALITY: 100/100
+
+Verify all of the following:
+
+- [ ] Architecture is understandable and maintainable.
+- [ ] Components have appropriate responsibilities.
+- [ ] Business logic is properly separated.
+- [ ] Type safety is appropriate.
+- [ ] No unjustified use of any.
+- [ ] No significant duplicate logic.
+- [ ] No unnecessary dependencies.
+- [ ] No unused imports or dead code.
+- [ ] No uncontrolled promises.
+- [ ] Error handling is consistent.
+- [ ] No exposed credentials.
+- [ ] Naming is consistent.
+- [ ] Formatting is consistent.
+- [ ] Documentation matches implementation.
+- [ ] Build succeeds.
+- [ ] Lint succeeds.
+- [ ] Type checking succeeds.
+- [ ] Important architectural decisions are documented.
+
+Required evidence:
+
+- Lint output.
+- Type-check output.
+- Production build output.
+- Code review findings.
+- Relevant source files.
+- Resolved issue list.
+
+Target: 100/100.
+
+# CHECK 2 — EFFICIENCY: 100/100
+
+Give this category exceptionally high attention.
+
+Verify:
+
+- [ ] PDF processing does not unnecessarily block the interface.
+- [ ] Resource usage is controlled.
+- [ ] Large documents are handled within documented limits.
+- [ ] Duplicate requests are prevented where appropriate.
+- [ ] Repeated parsing is minimized.
+- [ ] Unnecessary component re-renders are addressed.
+- [ ] Heavy dependencies are appropriately managed.
+- [ ] Unnecessary network requests are eliminated.
+- [ ] API calls have appropriate timeouts.
+- [ ] Retry behavior is controlled.
+- [ ] Cancellation works where applicable.
+- [ ] Temporary resources are cleaned up.
+- [ ] No known memory leaks remain in tested workflows.
+- [ ] Processing progress is communicated.
+- [ ] The application remains responsive during processing.
+- [ ] Performance measurements are documented.
+
+Measure actual performance under a repeatable environment.
+
+Required evidence:
+
+- Lighthouse or equivalent report.
+- Core Web Vitals measurements where applicable.
+- Build and bundle information.
+- PDF processing measurements.
+- Resource usage observations.
+- Before-and-after comparisons.
+
+Target: 100/100.
+
+# CHECK 3 — ACCESSIBILITY: 100/100
+
+Verify:
+
+- [ ] Semantic HTML is used correctly.
+- [ ] Every form input has an accessible label.
+- [ ] Buttons have meaningful accessible names.
+- [ ] All primary functions work using a keyboard.
+- [ ] Focus order is logical.
+- [ ] Focus indicators are visible.
+- [ ] There are no keyboard traps.
+- [ ] Screen readers receive meaningful information.
+- [ ] Upload instructions are accessible.
+- [ ] Loading states are announced.
+- [ ] Errors are announced and understandable.
+- [ ] Contrast meets WCAG 2.2 AA requirements.
+- [ ] Color is not the only way information is communicated.
+- [ ] Responsive layouts work.
+- [ ] Zoom and text resizing are supported.
+- [ ] Reduced-motion preferences are respected.
+- [ ] No critical or serious automated accessibility issues remain.
+- [ ] Manual keyboard testing has been completed.
+- [ ] Screen-reader behavior has been reviewed.
+
+Required evidence:
+
+- Accessibility scan.
+- Keyboard testing report.
+- Contrast results.
+- Responsive testing.
+- Screen-reader review.
+- Remaining limitations, if any.
+
+Target: 100/100.
+
+# CHECK 4 — SECURITY: 100/100
+
+Verify:
+
+- [ ] Uploaded PDFs are validated.
+- [ ] File size limits are enforced.
+- [ ] File type validation does not rely only on extensions.
+- [ ] Invalid PDFs are handled safely.
+- [ ] Malformed files cannot cause uncontrolled resource consumption.
+- [ ] Secrets are never exposed in frontend code.
+- [ ] API keys are properly protected.
+- [ ] Sensitive document contents are not logged.
+- [ ] API requests are validated.
+- [ ] Authorization is enforced where applicable.
+- [ ] Rate limiting exists where appropriate.
+- [ ] Dangerous rendering is prevented.
+- [ ] AI prompt injection is considered.
+- [ ] External document processing is transparent.
+- [ ] Temporary files are properly managed.
+- [ ] No critical or high-severity dependency vulnerabilities remain.
+- [ ] No critical or high-severity application vulnerabilities remain.
+- [ ] Error messages do not disclose sensitive information.
+
+Required evidence:
+
+- Security test results.
+- Dependency audit.
+- Upload validation tests.
+- Secret exposure review.
+- Access-control test results where applicable.
+- Remaining risk register.
+
+Target: 100/100.
+
+# CHECK 5 — TESTING: 100/100
+
+Verify:
+
+- [ ] Unit tests exist.
+- [ ] Integration tests exist.
+- [ ] End-to-end tests exist.
+- [ ] PDF upload is tested.
+- [ ] PDF extraction is tested.
+- [ ] Summarization is tested.
+- [ ] Invalid files are tested.
+- [ ] Corrupted PDFs are tested.
+- [ ] Oversized PDFs are tested.
+- [ ] Error recovery is tested.
+- [ ] AI responses are validated.
+- [ ] Unsupported cases are tested.
+- [ ] Accessibility checks are executed.
+- [ ] Security tests are executed.
+- [ ] Performance tests are executed.
+- [ ] Important edge cases are covered.
+- [ ] Tests produce repeatable results.
+- [ ] No unresolved failing tests are hidden.
+- [ ] Coverage reports are available.
+- [ ] Production build succeeds.
+
+Required evidence:
+
+- Total tests executed.
+- Tests passed.
+- Tests failed.
+- Skipped tests and reasons.
+- Coverage report.
+- E2E results.
+- Security and accessibility testing results.
+
+Target: 100/100.
+
+# CHECK 6 — PROBLEM STATEMENT ALIGNMENT: 100/100
+
+Verify:
+
+- [ ] The application solves the intended PDF summarization problem.
+- [ ] The primary user journey works.
+- [ ] Users can provide supported PDF documents.
+- [ ] Document extraction works correctly.
+- [ ] Summaries reflect the source material.
+- [ ] Important information is preserved.
+- [ ] Unsupported claims are minimized.
+- [ ] Failed operations are reported honestly.
+- [ ] Partial processing is communicated clearly.
+- [ ] Privacy and security support the intended product.
+- [ ] Accessibility supports the intended audience.
+- [ ] Features are relevant to the problem.
+- [ ] No critical requirement is missing.
+- [ ] All major requirements have corresponding tests.
+- [ ] The final documentation accurately describes the application.
+
+Required evidence:
+
+- Requirements traceability matrix.
+- Feature verification.
+- End-to-end user journey.
+- Summary reliability tests.
+- Documented remaining limitations.
+
+Target: 100/100.
+
+---
+
+# FINAL EVALUATION REPORT
+
+After completing all six checks, generate a final report using this structure:
+
+| Judging Category | Target | Verified Result | Evidence | Remaining Issues |
+|---|---:|---|---|---|
+| Code Quality | 100/100 | Actual result | Test and audit evidence | Issues |
+| Efficiency | 100/100 | Actual result | Performance evidence | Issues |
+| Accessibility | 100/100 | Actual result | Accessibility evidence | Issues |
+| Security | 100/100 | Actual result | Security evidence | Issues |
+| Testing | 100/100 | Actual result | Test execution evidence | Issues |
+| Problem Statement Alignment | 100/100 | Actual result | Requirements evidence | Issues |
+
+## FINAL DECISION RULES
+
+1. Never fabricate a 100/100 score.
+2. Never report tests as passing when they were not executed.
+3. Never claim complete security or accessibility without appropriate verification.
+4. Identify every remaining weakness.
+5. Fix every issue that can safely be fixed within the approved scope.
+6. Re-run affected tests after every fix.
+7. Verify that fixing one category has not damaged another.
+8. Do not remove valuable functionality to manipulate evaluation metrics.
+9. Distinguish verified improvements from unverified assumptions.
+10. Record any remaining limitations honestly.
+
+If all requirements for a category are verified, mark it as eligible for 100/100.
+
+If any requirement remains incomplete, provide the actual evidence-based assessment and explain precisely what must be fixed.
+
+## FINAL OUTPUTS
+
+Generate or update:
+
+- FINAL_ENGINEERING_AUDIT.md
+- FINAL_SECURITY_REPORT.md
+- FINAL_ACCESSIBILITY_REPORT.md
+- FINAL_PERFORMANCE_REPORT.md
+- FINAL_TESTING_REPORT.md
+- FINAL_REQUIREMENTS_TRACEABILITY.md
+- FINAL_EVALUATION_SCORECARD.md
+
+Also provide:
+
+1. Summary of all changes.
+2. List of modified files.
+3. All commands executed.
+4. Actual test results.
+5. Performance measurements.
+6. Accessibility results.
+7. Security findings.
+8. Remaining technical limitations.
+9. Final deployment-readiness assessment.
+
+## ULTIMATE OBJECTIVE
+
+Deliver the strongest technically defensible version of Simple PDF Summarizer.
+
+Do not optimize for an artificial score.
+
+Optimize for actual software engineering excellence across all six judging categories.
+
+The final application must be functional, efficient, accessible, secure, maintainable, thoroughly tested, and directly aligned with its problem statement.

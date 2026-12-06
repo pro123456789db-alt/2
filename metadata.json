@@ -1,0 +1,8 @@
+{
+  "name": "Simple PDF Summarizer",
+  "description": "Transform lengthy PDF and office documents into accurate, grounded, accessible summaries with strict file validation and privacy-first processing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
